@@ -1,0 +1,16 @@
+[project]
+name = "fcc-monitor"
+version = "0.1.0"
+description = "Latency, tokens/s, actual model and fallback chain for Free Claude Code"
+requires-python = ">=3.8"
+dependencies = []
+
+[project.scripts]
+fcc-monitor = "fcc_monitor:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["fcc_monitor"]
