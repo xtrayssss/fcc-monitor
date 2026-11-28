@@ -34,6 +34,28 @@
 отменённые запросы и клиенты не из Claude Code (Telegram, codex) не пишут assistant-сообщение
 в транскрипт.
 
+## Установка
+
+```bash
+pip install --user -e .    # исходники остаются в папке репозитория
+pip install .              # обычная установка
+```
+
+после перезагрузки ПК пакет остаётся доступным:
+- из любой папки через `python -m fcc_monitor` (или `py -m fcc_monitor`);
+- консольной командой `fcc-monitor` (если `%APPDATA%\Python\Python312\Scripts` есть в PATH;
+  иначе pip предупреждает, как добавить её в PATH).
+
+Если репозиторий отсутствует на диске — клонируйте заново, это приватный репозиторий:
+
+```bash
+gh repo clone xtrayssss/fcc-monitor
+cd fcc-monitor
+pip install --user -e .
+```
+
+FCC обновляет только свою папку `~/.fcc`, до репозитория он не дотрагивается.
+
 ## Запуск
 
 ```bash
@@ -44,12 +66,7 @@ python fcc_monitor.py --selftest   # самопроверка парсера
 python fcc_monitor.py --log path/to/server.log
 ```
 
-Установка как пакета (даёт команду `fcc-monitor`):
-
-```bash
-pip install .
-fcc-monitor --watch
-```
+Из любой папки после установки: `python -m fcc_monitor --watch`.
 
 ## Как модуль
 
@@ -74,7 +91,7 @@ from fcc_monitor import DEFAULT_LOG, UsageMap, follow, read_log
 done, chain = read_log()
 usage = UsageMap()
 usage.refresh()
-follow(DEFAULT_LOG, done, chain, usage)   # блокирующий цикл, 1 запрос/сек опроса
+follow(DEFAULT_LOG, done, chain, usage)   # блокирующий цикл, опрос раз в секунду
 ```
 
 ## Ограничения
