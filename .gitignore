@@ -4,3 +4,7 @@ __pycache__/
 dist/
 build/
 .venv/
+.env
+*.log
+*.db
+state.json

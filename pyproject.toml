@@ -2,8 +2,20 @@
 name = "fcc-monitor"
 version = "0.1.0"
 description = "Latency, tokens/s, actual model and fallback chain for Free Claude Code"
+readme = "README.md"
 requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [{name = "xtrayssss"}]
+keywords = ["claude-code", "free-claude-code", "monitoring", "fallback", "tokens-per-second"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
 dependencies = []
+
+[project.urls]
+Repository = "https://github.com/xtrayssss/fcc-monitor"
 
 [project.scripts]
 fcc-monitor = "fcc_monitor:main"
